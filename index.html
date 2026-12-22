@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08120d">
+<title>PatriotMatch 🇧🇷 — encontre seu par patriota</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E❤️%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ==================== AUTH ==================== -->
+<section id="view-auth" class="auth">
+  <div class="auth-glow"></div>
+  <div class="auth-hero">
+    <div class="auth-heart">❤️</div>
+    <h1>Patriot<span>Match</span><sup class="hero-22">22</sup></h1>
+    <p>O encontro de quem ama o Brasil 🇧🇷</p>
+    <div class="hero-flag">🇧🇷 <b>Bolsonaro 22</b> · <b>Flávio Bolsonaro 22</b></div>
+  </div>
+
+  <div class="auth-card">
+    <div class="tabs">
+      <button type="button" class="tab on" id="tabLogin">Entrar</button>
+      <button type="button" class="tab" id="tabReg">Criar conta</button>
+    </div>
+
+    <form id="formLogin" class="auth-form">
+      <label>Usuário<input id="lgUser" autocomplete="username" placeholder="seu_usuario" required></label>
+      <label>Senha<input id="lgPass" type="password" autocomplete="current-password" placeholder="••••••" required></label>
+      <button class="btn primary full" type="submit">Entrar 💚</button>
+      <button class="btn ghost full" type="button" id="btnForgot">Esqueci minha senha</button>
+      <p class="err" id="lgErr" hidden></p>
+    </form>
+
+    <form id="formRecovery" class="auth-form" hidden>
+      <label>E-mail cadastrado<input id="recEmail" type="email" autocomplete="email" required></label>
+      <button class="btn ghost full" id="btnSendCode" type="button">Enviar código</button>
+      <label>Código de 8 números<input id="recCode" inputmode="numeric" maxlength="8" required></label>
+      <label>Nova senha<input id="recPass" type="password" minlength="8" autocomplete="new-password" required></label>
+      <button class="btn primary full" type="submit">Trocar senha</button>
+      <p id="recStatus" role="status"></p>
+      <button class="btn ghost full" id="btnCancelRecovery" type="button">Voltar</button>
+    </form>
+    <form id="formReg" class="auth-form" hidden>
+      <label>Usuário<input id="rgUser" autocomplete="username" placeholder="seu_usuario" required></label>
+      <p>O envio do código de recuperação precisa ser configurado pelo administrador.</p>
+      <label>E-mail para recuperação<input id="rgEmail" type="email" autocomplete="email" placeholder="voce@email.com" required></label>
+      <label>Senha<input id="rgPass" type="password" autocomplete="new-password" placeholder="mínimo 8 caracteres" minlength="8" required></label>
+      <label>Como quer ser chamado(a)<input id="rgName" placeholder="Seu nome" maxlength="40" required></label>
+      <div class="row2">
+        <label>Idade<input id="rgAge" type="number" min="18" max="99" placeholder="18+" required></label>
+        <label>Gênero
+          <select id="rgGender">
+            <option value="f">Feminino</option>
+            <option value="m">Masculino</option>
+          </select>
+        </label>
+      </div>
+      <label>Procuro
+        <select id="rgSeek">
+          <option value="m">Homens</option>
+          <option value="f">Mulheres</option>
+          <option value="both">Todos</option>
+        </select>
+      </label>
+      <label>Sua ideologia
+        <select id="rgIdeo" required>
+          <option value="liberal">Liberal</option>
+          <option value="neocon">Neocon</option>
+          <option value="paleocon">Paleocon</option>
+          <option value="libertario">Libertário</option>
+          <option value="outro">Outro</option>
+        </select>
+      </label>
+      <label>Cidade<input id="rgCity" placeholder="Praia Grande" maxlength="40"></label>
+      <button class="btn primary full" type="submit">Criar conta 🇧🇷</button>
+      <p class="err" id="rgErr" hidden></p>
+    </form>
+
+    <div class="auth-sep"><span>ou</span></div>
+    <button type="button" class="btn ghost full" id="btnGuest">Explorar como visitante 👀</button>
+    <p class="auth-foot">App 100% online: você só vê <b>pessoas reais</b> cadastradas. Nada de bots.</p>
+  </div>
+</section>
+
+<!-- ==================== APP ==================== -->
+<div id="main" hidden>
+
+  <header class="topbar">
+    <div class="logo">❤️ Patriot<span>Match</span><i class="logo-22">22</i></div>
+    <div class="online-pill" id="onlinePill"><i></i> online</div>
+  </header>
+  <div class="campaign-strip">🇧🇷 Brasil acima de tudo, Deus acima de todos · <b>Bolsonaro 22</b> · <b>Flávio Bolsonaro 22</b></div>
+
+  <!-- ---------- DESCobrir ---------- -->
+  <section id="view-deck" class="view">
+      <div class="filters">
+        <button class="chip" id="chipAge" type="button">📅 <b id="ageLabel">18–60</b> anos</button>
+        <select id="fKm" class="chip sel" title="Raio de distância">
+          <option value="5">📍 até 5 km</option>
+          <option value="10">📍 até 10 km</option>
+          <option value="25">📍 até 25 km</option>
+          <option value="50" selected>📍 até 50 km</option>
+          <option value="100">📍 até 100 km</option>
+          <option value="99999">📍 qualquer distância</option>
+        </select>
+        <select id="fIdeo" class="chip sel" title="Filtrar por ideologia">
+          <option value="todos" selected>🧭 todas as ideologias</option>
+          <option value="liberal">🧭 Liberal</option>
+          <option value="neocon">🧭 Neocon</option>
+          <option value="paleocon">🧭 Paleocon</option>
+          <option value="libertario">🧭 Libertário</option>
+          <option value="outro">🧭 Outro</option>
+        </select>
+        <div class="seg" id="fGender">
+          <button type="button" data-g="any" class="on">Todos</button>
+          <button type="button" data-g="f">Mulheres</button>
+          <button type="button" data-g="m">Homens</button>
+        </div>
+      </div>
+
+    <div class="like-quota" id="likeQuota" hidden>
+      <span id="likeQuotaTxt">💚 <b>37</b> likes restantes hoje</span>
+      <span class="quota-btns">
+        <button type="button" id="btnAdReward">🎁 +10 grátis</button>
+        <button type="button" id="btnPremium" class="btn-prem">👑 Premium</button>
+      </span>
+    </div>
+
+    <div class="deck" id="deck"></div>
+
+    <div class="actions">
+      <button class="act pass" id="btnPass" type="button" title="Passar">✖</button>
+      <button class="act super" id="btnSuper" type="button" title="Super like">⭐</button>
+      <button class="act like" id="btnLike" type="button" title="Curtir">💚</button>
+    </div>
+
+    <div class="loc-banner" id="locBanner" hidden>
+      <span>📍 Ative sua localização pra ver quem está <b>perto de você</b></span>
+      <button type="button" id="btnLocBanner">Ativar</button>
+    </div>
+  </section>
+
+  <!-- ---------- QUEM CURTIU ---------- -->
+  <section id="view-likes" class="view" hidden>
+    <h2 class="sec-title">👀 Quem curtiu você <span id="likesTotal" class="count-pill"></span></h2>
+    <div class="grid" id="likesGrid"></div>
+    <div class="empty" id="likesEmpty" hidden>
+      <div class="empty-emoji">👀</div>
+      <p>Ninguém curtiu ainda…<br><small>Continue no bom caminho!</small></p>
+    </div>
+  </section>
+
+  <!-- ---------- MATCHES / CHAT ---------- -->
+  <section id="view-matches" class="view" hidden>
+    <div id="matchListWrap">
+      <h2 class="sec-title">💚 Seus matches</h2>
+      <div id="matchList"></div>
+      <div class="empty" id="matchesEmpty" hidden>
+        <div class="empty-emoji">💚</div>
+        <p>Nenhum match ainda…<br><small>Curta mais perfis no descobrir!</small></p>
+      </div>
+    </div>
+
+    <div id="chatWrap" class="chat-wrap" hidden>
+      <div class="chat-head">
+        <button type="button" id="chatBack" class="chat-back">←</button>
+        <div class="chat-avatar" id="chatAvatar"></div>
+        <div class="chat-id">
+          <b id="chatName"></b>
+          <small id="chatStatus"></small>
+        </div>
+      </div>
+      <div class="chat-msgs" id="chatMsgs"></div>
+      <form class="chat-input" id="chatForm">
+        <input id="chatText" placeholder="Escreva uma mensagem…" maxlength="500" autocomplete="off">
+        <button type="submit" title="Enviar">➤</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ---------- PERFIL ---------- -->
+  <section id="view-profile" class="view" hidden>
+    <h2 class="sec-title">👤 Meu perfil</h2>
+    <div class="p-card">
+      <div class="p-avatar-wrap">
+        <div class="p-avatar" id="pAvatar"></div>
+        <label class="p-photo-btn" title="Trocar foto">📷
+          <input type="file" id="pPhoto" accept="image/*" hidden>
+        </label>
+      </div>
+      <div class="p-stats">
+        <div><b id="stLikes">0</b><span>curtidas recebidas</span></div>
+        <div><b id="stMatches">0</b><span>matches</span></div>
+      </div>
+
+      <label>Nome<input id="pName" maxlength="40"></label>
+      <div class="row2">
+        <label>Idade<input id="pAge" type="number" min="18" max="99"></label>
+        <label>Gênero
+          <select id="pGender"><option value="f">Feminino</option><option value="m">Masculino</option></select>
+        </label>
+      </div>
+      <label>Procuro
+        <select id="pSeek">
+          <option value="m">Homens</option>
+          <option value="f">Mulheres</option>
+          <option value="both">Todos</option>
+        </select>
+      </label>
+      <label>Sua ideologia
+        <select id="pIdeo">
+          <option value="liberal">Liberal</option>
+          <option value="neocon">Neocon</option>
+          <option value="paleocon">Paleocon</option>
+          <option value="libertario">Libertário</option>
+          <option value="outro">Outro</option>
+        </select>
+      </label>
+      <label>Cidade<input id="pCity" maxlength="40"></label>
+      <label id="serverRow" hidden>Servidor online — opcional (vazio = servidor padrão)<input id="pServer" placeholder="padrão: servidor nuvem" spellcheck="false"></label>
+      <label>Sobre você<textarea id="pBio" rows="3" maxlength="300" placeholder="Conte quem você é…"></textarea></label>
+      <label class="lbl-tags">Interesses <small id="intHint">escolha até 8</small></label>
+      <div class="tags-picker" id="tagsPicker"></div>
+
+      <button type="button" class="btn ghost full" id="btnLoc">📍 Usar minha localização</button>
+      <button type="button" class="btn primary full" id="btnSave">Salvar alterações 💾</button>
+      <button type="button" class="btn ghost full" id="btnAdmin" hidden>🛡️ Painel do administrador</button>
+      <button type="button" class="btn ghost full" id="btnEmail">✉️ Adicionar ou trocar e-mail</button>
+      <form id="formEmail" class="auth-form" hidden>
+        <label>E-mail<input id="profileEmail" type="email" autocomplete="email" required></label>
+        <label>Senha atual<input id="profilePassword" type="password" autocomplete="current-password" required></label>
+        <button class="btn primary full" type="submit">Salvar e-mail</button>
+        <p id="emailStatus" role="status"></p>
+      </form>
+      <button type="button" class="btn danger full" id="btnLogout">Sair da conta</button>
+      <button type="button" class="btn danger full ghost-danger" id="btnDeleteAccount">🗑️ Excluir minha conta</button>
+      <p class="p-user" id="pUsername"></p>
+    </div>
+  </section>
+
+  <!-- ---------- NAV ---------- -->
+  <nav class="tabbar">
+    <button type="button" data-view="deck" class="on"><span class="ico">❤️</span><span class="lbl">Descobrir</span></button>
+    <button type="button" data-view="likes"><span class="ico">👀</span><span class="lbl">Curtidas</span><i class="badge" id="badgeLikes" hidden></i></button>
+    <button type="button" data-view="matches"><span class="ico">💬</span><span class="lbl">Matches</span><i class="badge" id="badgeMsgs" hidden></i></button>
+    <button type="button" data-view="profile"><span class="ico">👤</span><span class="lbl">Perfil</span></button>
+  </nav>
+</div>
+
+<!-- ==================== OVERLAY DE MATCH ==================== -->
+<div class="overlay" id="matchOverlay" hidden>
+  <div class="match-box">
+    <div class="match-hearts"><span>💚</span><span>💙</span></div>
+    <h2>MATCH!</h2>
+    <p class="match-phrase">haha boa sorte tá 🆗</p>
+    <p class="match-with" id="matchWith"></p>
+    <p class="match-flag">🇧🇷 Brasil acima de tudo · Bolsonaro 22</p>
+    <div class="match-btns">
+      <button type="button" class="btn primary" id="mgoChat">Enviar mensagem 💬</button>
+      <button type="button" class="btn ghost" id="mclose">Continuar ❤️</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SHEET: IDADE ==================== -->
+<div class="sheet" id="ageSheet" hidden>
+  <div class="sheet-handle"></div>
+  <h3>Filtrar por idade</h3>
+  <div class="age-vals"><span id="ageMinVal">18</span> – <span id="ageMaxVal">60</span> anos</div>
+  <div class="range-wrap">
+    <div class="range-bar"><i id="rangeFill"></i></div>
+    <input type="range" id="ageMin" min="18" max="99" value="18">
+    <input type="range" id="ageMax" min="18" max="99" value="60">
+  </div>
+  <button type="button" class="btn primary full" id="ageApply">Aplicar</button>
+</div>
+
+<!-- ==================== SHEET: PERFIL RÁPIDO ==================== -->
+<div class="sheet" id="likeSheet" hidden>
+  <div class="sheet-handle"></div>
+  <div class="ls-head">
+    <div class="ls-avatar" id="lsAvatar"></div>
+    <div>
+      <h3 id="lsName"></h3>
+      <p id="lsMeta"></p>
+    </div>
+  </div>
+  <p class="ls-bio" id="lsBio"></p>
+  <div class="tags" id="lsTags"></div>
+  <div class="ls-btns">
+    <button type="button" class="btn passbtn" id="lsPass">✖ Passar</button>
+    <button type="button" class="btn primary" id="lsLike">💚 Curtir</button>
+  </div>
+  <div class="ls-btns">
+    <button type="button" class="btn ghost full" id="lsReport">🚩 Denunciar este perfil</button>
+  </div>
+</div>
+
+<!-- ==================== ANÚNCIO (RECOMPENSA) ==================== -->
+<div class="overlay" id="adOverlay" hidden>
+  <div class="match-box ad-box">
+    <p class="ad-tag">PUBLICIDADE</p>
+    <div class="ad-slot" id="adSlot">
+      <div class="ad-ph">📺</div>
+      <b id="adTitle">Espaço do anunciante</b>
+      <p id="adBody">Aqui entra o anúncio (AdMob, banner ou patrocinador local).</p>
+    </div>
+    <div class="ad-timer" id="adTimer">5</div>
+    <button type="button" class="btn primary full" id="adClaim" disabled>Ganhar +10 likes</button>
+    <button type="button" class="btn ghost full" id="adClose">Fechar</button>
+  </div>
+</div>
+
+<!-- ==================== DENÚNCIA ==================== -->
+<div class="sheet" id="reportSheet" hidden>
+  <div class="sheet-handle"></div>
+  <h3>🚩 Denunciar perfil</h3>
+  <p class="hint" id="reportWho"></p>
+  <label>Motivo
+    <select id="reportReason">
+      <option value="perfil_falso">Perfil falso / fake</option>
+      <option value="foto_ruim">Foto inadequada</option>
+      <option value="assedio">Assédio / mensagens ofensivas</option>
+      <option value="golpe">Golpe / pedido de dinheiro</option>
+      <option value="menor">Pessoa menor de idade</option>
+      <option value="discurso_odio">Discurso de ódio</option>
+      <option value="outro">Outro</option>
+    </select>
+  </label>
+  <label>Detalhes (opcional)<textarea id="reportNote" rows="3" maxlength="300" placeholder="Conte o que aconteceu…"></textarea></label>
+  <button type="button" class="btn danger full" id="reportSend">Enviar denúncia</button>
+  <button type="button" class="btn ghost full" id="reportCancel">Cancelar</button>
+</div>
+
+<!-- ==================== PREMIUM ==================== -->
+<div class="sheet" id="premiumSheet" hidden>
+  <div class="sheet-handle"></div>
+  <div class="prem-head">
+    <div class="prem-crown">👑</div>
+    <h3>PatriotMatch Premium</h3>
+    <p class="prem-price" id="premPrice">R$ 19,90 / mês</p>
+    <p class="prem-status" id="premStatus"></p>
+  </div>
+  <ul class="prem-list" id="premBenefits"></ul>
+
+  <div class="prem-code">
+    <label>Tem um código de ativação?
+      <input id="premCode" placeholder="EX: 7KQ2M9XZPA" spellcheck="false" autocomplete="off">
+    </label>
+    <button type="button" class="btn primary full" id="premRedeem">Ativar código</button>
+  </div>
+
+  <div class="prem-pay" id="premPay" hidden>
+    <p class="hint">Pague no PIX e mande o comprovante. Você recebe o código de ativação na hora.</p>
+    <div class="pix-box"><b id="pixKey"></b></div>
+    <button type="button" class="btn ghost full" id="pixCopy">Copiar chave PIX</button>
+  </div>
+  <p class="hint" id="premContact"></p>
+  <button type="button" class="btn ghost full" id="premClose">Fechar</button>
+</div>
+
+<!-- ==================== PAINEL ADMIN ==================== -->
+<div class="sheet sheet-tall" id="adminSheet" hidden>
+  <div class="sheet-handle"></div>
+  <h3>🛡️ Painel do administrador</h3>
+  <div class="adm-stats" id="admStats"></div>
+  <h4 class="adm-h">Denúncias</h4>
+  <div id="admReports" class="adm-list"></div>
+  <h4 class="adm-h">Códigos Premium</h4>
+  <button type="button" class="btn primary full" id="admGenCode">➕ Gerar código de 30 dias</button>
+  <div id="admCodes" class="adm-list"></div>
+  <h4 class="adm-h">Contas recentes</h4>
+  <div id="admUsers" class="adm-list"></div>
+  <button type="button" class="btn ghost full" id="admClose">Fechar</button>
+</div>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="local-backend.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
